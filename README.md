@@ -100,12 +100,19 @@ curl -X POST http://localhost:3000/api/items \
   }'
 ```
 
-Update one:
+Update one. `PUT` replaces the whole item, so send every field you want to keep:
 
 ```bash
 curl -X PUT http://localhost:3000/api/items/1 \
   -H "Content-Type: application/json" \
-  -d '{"quantity": 10}'
+  -d '{
+    "name": "HDMI Cable 2m",
+    "manufacturer": "Generic",
+    "model": "HDMI-2M",
+    "quantity": 10,
+    "location": "Shelf B / Bin 3",
+    "description": "High speed, 4K60"
+  }'
 ```
 
 Delete one:
@@ -115,6 +122,15 @@ curl -X DELETE http://localhost:3000/api/items/1
 ```
 
 </details>
+
+What the server answers:
+
+| Situation | Status |
+|---|---|
+| Item added | `200` with `{"id": <new id>}` |
+| Item updated or deleted | `200` |
+| `name` missing or empty, `quantity` not a whole number of 0 or more, or another field that is not text | `400` with `{"error": "..."}` |
+| `PUT` or `DELETE` on an id that does not exist | `404` with `{"error": "No item with that id"}` |
 
 CORS is enabled, so you can call the API from a page served somewhere else.
 
